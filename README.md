@@ -13,13 +13,14 @@ Lennä luolissa, tee kallioon oikoreitti ja palaa tukikohtaan ehjänä. Käytä 
 | Oikea hiirinappi | Ammu valitulla erikoisaseella |
 | Esc | Tauko |
 
-## Pelaa kaverin kanssa
+## Verkkopeli 2–12 pelaajalle
 
-1. Avatkaa molemmat [pelisivu](https://ilaris7777.github.io/wauts-play/). Valitkaa alukset ja aseet varikolla.
-2. Valitse **Verkkopeli → Luo yksityinen huone**. Kopioi huonekoodi ja lähetä se tutulle.
-3. Kaveri valitsee **Verkkopeli**, syöttää koodin ja painaa **Liity**.
-4. Valitkaa molemmat **Olen valmis**. Voittakaa erä pudottamalla vastustaja ja palaamalla valkoiselle alustalle. Kolme erävoittoa ratkaisee.
+1. Avaa [pelisivu](https://ilaris7777.github.io/wauts-play/), valitse alus ja aseet varikolla ja avaa **Verkkopeli**. Kirjoita **Pelinimi**. Selain muistaa nimen.
+2. **Luo peli** tarjoaa aluksi 12 paikkaa Kupariloukun Deathmatchiin. Valitse pelimuoto, kenttä ja paikkamäärä. Näkyvyys **Vain koodilla** pitää huoneen poissa listalta. Valitse **Julkinen**, jos haluat kaikki mukaan.
+3. Kaveri voi avata **Julkiset pelit → Liity** tai syöttää kahdeksan merkin koodin kohtaan **Liity koodilla**. Kaikilla on oltava sama versio.
+4. Isäntä voi lisätä botteja, vaihtaa joukkueita ja poistaa vieraan. Ottelu alkaa, kun kaikki ovat valmiina. Vapaita paikkoja voi jäädä.
+5. Pidä **Tab** pohjassa nähdäksesi nimet ja pudotukset. **Esc** keskeyttää pelin kaikilta. Jos isäntä poistuu, huone sulkeutuu.
 
-Yksityinen kaksintaistelu käyttää suoraa WebRTC-yhteyttä. Pelikaveri voi nähdä IP-osoitteesi. Pidä koodi omassa porukassa. Jotkin verkot estävät suoran yhteyden. Yksinpelejä ja paikallisia bottiturnauksia voi pelata myös ilman pelikaveria.
+Pelaajien nimet näkyvät huoneen sisällä. Julkisessa huonelistassa näkyvät koodi, pelimuoto, kenttä, joukkueiden määrä ja pelaajamäärä. Suora vertaisyhteys voi näyttää IP-osoitteesi vastapuolelle. Kaikki verkot eivät salli suoraa yhteyttä.
 
 Tämä julkaisu sisältää selaimen käynnistyssivun ja pakatun pelin. Kolmansien osapuolten lisenssit ovat pelipaketin mukana.
