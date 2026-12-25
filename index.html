@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#04151d">
+  <meta name="description" content="Lennä luolissa, väistä ohjuksia ja raivaa kallioon oma reittisi. Pelaa Wautsia selaimessa botteja vastaan tai kutsu kaveri huonekoodilla.">
+  <title>WAUTS · Luolalento</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 40% 15%,#0a3841,#03121d 55%,#01090e);color:#eaffff;font:600 16px "Segoe UI",sans-serif}
+    main{width:min(86vw,440px);padding:30px 0}
+    header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    header{color:#54fcf1;letter-spacing:.18em;font-size:12px;font-weight:800}
+    h1{font:italic 1000 min(20vw,108px)/1 "Arial Black","Segoe UI",sans-serif;letter-spacing:-.08em;margin:.08em 0 .24em;transform:skewX(-5deg);text-shadow:0 6px #047581}
+    progress{width:100%;height:4px;display:block;margin:0 0 18px;accent-color:#42f9ef;background:#163846;border:0}
+    progress::-webkit-progress-bar{background:#163846}
+    progress::-webkit-progress-value{background:#42f9ef}
+    footer{font-size:14px;color:#c4e7e8}
+    output{font-variant-numeric:tabular-nums;color:#54fcf1}
+    button{font:inherit;margin-top:24px;padding:12px 22px;background:#42f9ef;color:#001b2b;border:0;cursor:pointer}
+    iframe{width:100vw;height:100dvh;position:fixed;inset:0;border:0}
+  </style>
+</head>
+<body>
+  <main>
+    <header><span>◢　PAINEKUILU</span><span>V 0.8.0</span></header>
+    <h1>WAUTS</h1>
+    <progress max="100" value="0" aria-label="Pelin lataus"></progress>
+    <footer><span role="status">Ladataan peliä…</span><output>0 %</output></footer>
+    <button hidden onclick="location.reload()">Yritä uudelleen</button>
+  </main>
+  <script type="module">
+    const status=document.querySelector('[role=status]')
+    const progress=document.querySelector('progress')
+    const label=document.querySelector('output')
+    function update(percent){
+      progress.value=percent
+      label.value=percent+' %'
+    }
+    try{
+      if(!window.DecompressionStream)throw Error('browser')
+      const response=await fetch('./wauts-0.8.0-91051d327071.html.gz')
+      if(!response.ok)throw Error('download')
+      const reader=response.body.getReader(),pieces=[]
+      let size=0
+      while(true){
+        const {value,done}=await reader.read()
+        if(done)break
+        size+=value.length
+        pieces.push(value)
+        update(Math.min(98,Math.floor(size*98/9736362)))
+      }
+      status.textContent='Valmistellaan lentoa…'
+      const bundle=new Blob(pieces)
+      const stream=pieces[0]?.[0]===31 ? bundle.stream().pipeThrough(new DecompressionStream('gzip')) : bundle.stream()
+      const html=await new Response(stream).arrayBuffer()
+      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',html))
+      if(btoa(String.fromCharCode(...digest))!=='kQUdMnBxgXMdCGSlcSuw6LBrFvQAJMcLQc4kVG5FtGo=')throw Error('version')
+      const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
+      const game=document.createElement('iframe')
+      game.title='Wauts'
+      game.allow='clipboard-write; fullscreen'
+      game.onload=()=>{
+        update(100)
+        document.querySelector('main').remove()
+        game.focus()
+        URL.revokeObjectURL(url)
+      }
+      game.src=url
+      document.body.append(game)
+    }catch(error){
+      label.value=''
+      status.textContent=error.message==='browser'?'Avaa peli uudemmassa selaimessa.':'Pelin lataus keskeytyi. Tarkista yhteys ja yritä uudelleen.'
+      document.querySelector('button').hidden=false
+    }
+  </script>
+</body>
+</html>
