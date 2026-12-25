@@ -24,7 +24,7 @@
 </head>
 <body>
   <main>
-    <header><span>◢　PAINEKUILU</span><span>V 0.9.0</span></header>
+    <header><span>◢　PAINEKUILU</span><span>V 0.9.1</span></header>
     <h1>WAUTS</h1>
     <progress max="100" value="0" aria-label="Pelin lataus"></progress>
     <footer><span role="status">Ladataan peliä…</span><output>0 %</output></footer>
@@ -40,7 +40,7 @@
     }
     try{
       if(!window.DecompressionStream)throw Error('browser')
-      const response=await fetch('./wauts-0.9.0-4809469c0884.html.gz')
+      const response=await fetch('./wauts-0.9.1-7193f9b15c55.html.gz')
       if(!response.ok)throw Error('download')
       const reader=response.body.getReader(),pieces=[]
       let size=0
@@ -49,14 +49,14 @@
         if(done)break
         size+=value.length
         pieces.push(value)
-        update(Math.min(98,Math.floor(size*98/9743899)))
+        update(Math.min(98,Math.floor(size*98/9752060)))
       }
       status.textContent='Valmistellaan lentoa…'
       const bundle=new Blob(pieces)
       const stream=pieces[0]?.[0]===31 ? bundle.stream().pipeThrough(new DecompressionStream('gzip')) : bundle.stream()
       const html=await new Response(stream).arrayBuffer()
       const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',html))
-      if(btoa(String.fromCharCode(...digest))!=='SAlGnAiEFLgT3mSC8k11BPDM1QHhk5P1BK2fK6FDiy8=')throw Error('version')
+      if(btoa(String.fromCharCode(...digest))!=='cZP5sVxVl+oMZ9Czkt2KIg270HDk0mfRkd1MIuHlZR8=')throw Error('version')
       const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
       const game=document.createElement('iframe')
       game.title='Wauts'
